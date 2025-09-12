@@ -7,5 +7,11 @@ public class Corriente extends Cuenta{
         super(numeroCuenta, dniCliente, saldoActual);
         this.impuesto = impuesto;
     }
-    
+
+    @Override
+    public String toString() {
+        return "Corriente{" +
+                "impuesto=" + impuesto +
+                '}';
+    }
 }
