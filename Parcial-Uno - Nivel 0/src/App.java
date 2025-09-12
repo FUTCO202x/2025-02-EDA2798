@@ -63,6 +63,11 @@ public class App {
                 System.out.println("--Bucar cuente--\n\n");
                 System.out.print("Ingrese número de cuenta a buscar: ");
                 String nnumeroCuenta = x.nextLine();
+                for(int i = 0; i < cuentas.size();i++){
+                    if(cuentas.get(i).getNumCuenta().equals(nnumeroCuenta)){
+                        System.out.println(cuentas.get(i).toString());
+                    }
+                }
 
         }
     }
