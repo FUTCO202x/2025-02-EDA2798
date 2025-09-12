@@ -1,11 +1,10 @@
 package service;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import domain.Ahorro;
 import domain.Corriente;
 import domain.Cuenta;
+import java.util.ArrayList;
+import java.util.List;
 
 public class ServiceCuenta implements IServiceCuenta {
 
@@ -36,9 +35,33 @@ public class ServiceCuenta implements IServiceCuenta {
         cuentas.add(new Corriente("1020", 142, 2900.00,0.3));
     }
 
+
     @Override
     public List<Cuenta> obtenerCuentas() {
         return cuentas;
     }
+
+    @Override
+    public Cuenta obtenernumeroCuenta(String numeroCuenta) {
+        for (Cuenta coun : cuentas) {
+            if (coun.getNumeroCuenta().equals(numeroCuenta)) {
+                return coun;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void crearCuenta(Cuenta cuenta) {
+        cuentas.add(cuenta);
+    }
+
+    @Override
+    public void retirarDinero(String numeroCuenta, double retiro) {
+}
+
+    @Override
+    public void ingresarDinero(String numeroCuenta, double ingreso) {
+}
 
 }
