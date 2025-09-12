@@ -36,9 +36,22 @@ public class ServiceCuenta implements IServiceCuenta {
         cuentas.add(new Corriente("1020", 142, 2900.00,0.3));
     }
 
-    @Override
-    public List<Cuenta> obtenerCuentas() {
-        return cuentas;
+    public void agregarCuenta(Cuenta cuenta) {
+        cuentas.add(cuenta);
     }
 
-}
+    @Override
+    public Cuenta buscarPorNumero(String numeroCuenta) {
+        for (Cuenta c : cuentas) {
+            if (c.getNumeroCuenta().equals(numeroCuenta)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public List<Cuenta> obtenerCuentas() {
+        return null;
+    }
+}   
