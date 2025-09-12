@@ -1,6 +1,6 @@
 package domain;
 
-public class Ahorro extends Cuenta{
+public class Ahorro extends Cuenta {
     private String fechaCreacion;
 
 
@@ -9,5 +9,12 @@ public class Ahorro extends Cuenta{
         this.fechaCreacion = fechaCreacion;
     }
 
-    
+    public String getFechaCreacion() {
+        return fechaCreacion;
+    }
+
+   
+    public void setFechaCreacion(String fechaCreacion) {
+        this.fechaCreacion = fechaCreacion;
+    }
 }
