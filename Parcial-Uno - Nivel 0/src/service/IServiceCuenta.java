@@ -1,8 +1,7 @@
 package service;
 
-import java.util.List;
-
 import domain.Cuenta;
+import java.util.List;
 
 public interface IServiceCuenta {
     List<Cuenta> obtenerCuentas(); // Implementar
