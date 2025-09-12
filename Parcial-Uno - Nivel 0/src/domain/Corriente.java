@@ -7,5 +7,8 @@ public class Corriente extends Cuenta{
         super(numeroCuenta, dniCliente, saldoActual);
         this.impuesto = impuesto;
     }
-    
+
+    public String classType(){
+        return "corriente";
+    }
 }

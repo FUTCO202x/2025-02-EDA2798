@@ -9,5 +9,7 @@ public class Ahorro extends Cuenta{
         this.fechaCreacion = fechaCreacion;
     }
 
-    
+    public String getClassType(){
+        return "ahorro";
+    }
 }
