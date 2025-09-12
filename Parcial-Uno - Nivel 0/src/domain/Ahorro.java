@@ -9,5 +9,10 @@ public class Ahorro extends Cuenta{
         this.fechaCreacion = fechaCreacion;
     }
 
-    
+    @Override
+    public String toString() {
+        return "Ahorro{" +
+                "fechaCreacion='" + fechaCreacion + '\'' +
+                '}';
+    }
 }
