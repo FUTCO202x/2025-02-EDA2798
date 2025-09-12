@@ -8,4 +8,19 @@ public class Corriente extends Cuenta{
         this.impuesto = impuesto;
     }
     
+    public double getImpuesto() {
+        return impuesto;
+    }
+
+    public void setImpuesto(double impuesto) {
+        this.impuesto = impuesto;
+    }
+    
+    @Override
+    public String toString() {
+        return "Ahorro [numeroCuenta=" + getNumeroCuenta() + ", dniCliente=" + getDniCliente() + ", saldoActual=" + getSaldoActual() 
+                + ", impuesto=" + impuesto + "]";
+    }
+    
+    
 }

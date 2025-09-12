@@ -41,4 +41,28 @@ public class ServiceCuenta implements IServiceCuenta {
         return cuentas;
     }
 
+    @Override
+    public Cuenta obtenernumeroCuenta(String numeroCuenta) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'obtenernumeroCuenta'");
+    }
+
+    @Override
+    public void crearCuenta(Cuenta cuenta) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'crearCuenta'");
+    }
+
+    @Override
+    public void retirarDinero(String numeroCuenta, double retiro) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'retirarDinero'");
+    }
+
+    @Override
+    public void ingresarDinero(String numeroCuenta, double ingreso) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'ingresarDinero'");
+    }
+
 }
