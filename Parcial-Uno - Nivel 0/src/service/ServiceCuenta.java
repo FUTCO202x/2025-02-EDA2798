@@ -41,4 +41,29 @@ public class ServiceCuenta implements IServiceCuenta {
         return cuentas;
     }
 
+    @Override
+    public Cuenta obtenernumeroCuenta(String numeroCuenta) {
+        for (Cuenta c : cuentas) {
+            if (c.getNumeroCuenta().equals(numeroCuenta)) {
+                return c;
+            }
+        }
+        return null;
+    }
+
+    @Override
+    public void crearCuenta(Cuenta cuenta) {
+        cuentas.add(cuenta);
+    }
+
+    @Override
+    public void retirarDinero(String numeroCuenta, double retiro) {
+        throw new UnsupportedOperationException("No implementado todavía");
+    }
+
+    @Override
+    public void ingresarDinero(String numeroCuenta, double ingreso) {
+        throw new UnsupportedOperationException("No implementado todavía");
+    }
+
 }
