@@ -1,25 +1,14 @@
+import java.math.BigDecimal;
 import java.util.Scanner;
 
-import model.Account;
-import services.AccountService;
+import model.Cards;
+import services.CardService;
 
 public class App {
-    private static AccountService accountService=new AccountService();
-    public static void main(String[] args) throws Exception {
-        /*accountService.findAll().stream().forEach(a->System.out.println(a));
-        Account account = new Account("ACC010", "Johanny Valencia", "johanny.valencia@example.com", "3000000001",
-                "Savings", "Calle 20 de Turbaco-Bolivar");
-        accountService.save(account);
-        System.out.println("*".repeat(100));
-        accountService.findAll().stream().forEach(a->System.out.println(a));
-        System.out.println("-".repeat(100));
-        accountService.findById("ACC009").ifPresentOrElse(
-                acc -> System.out.println("Encontrado: " + acc),
-                () -> System.out.println(" account number no encontrado."));
-        accountService.deleteById("ACC010");
-        System.out.println("/".repeat(100));
-        accountService.findAll().stream().forEach(System.out::println);*/
 
+    private static final CardService cardService = new CardService();
+
+    public static void main(String[] args) {
         try (Scanner sc = new Scanner(System.in)) {
             boolean running = true;
             while (running) {
@@ -27,35 +16,22 @@ public class App {
                 String option = sc.nextLine().trim();
                 switch (option) {
                     case "1":
-                        runCrudMenu(sc, "Account");
-                        break;
-                    case "2":
-                        runCrudMenu(sc, "Balance");
-                        break;
-                    case "3":
-                        runCrudMenu(sc, "Loans");
-                        break;
-                    case "4":
                         runCrudMenu(sc, "Cards");
                         break;
                     case "0":
                         running = false;
-                        System.out.println("Saliendo...");
+                        System.out.println("Saliendo del sistema...");
                         break;
                     default:
                         System.out.println("Opción no válida. Intente de nuevo.");
                 }
             }
         }
-
     }
 
-        private static void printMainMenu() {
+    private static void printMainMenu() {
         System.out.println("\n=== Menú Principal ===");
-        System.out.println("1. Account");
-        System.out.println("2. Balance");
-        System.out.println("3. Loans");
-        System.out.println("4. Cards");
+        System.out.println("1. Cards");
         System.out.println("0. Salir");
         System.out.print("Seleccione una opción: ");
     }
@@ -67,37 +43,19 @@ public class App {
             String opt = sc.nextLine().trim();
             switch (opt) {
                 case "1":
-                    System.out.println("[" + entityName + "] Crear - placeholder (pedir datos e invocar servicio)");
-                    //Deben tomar los datos por consola, usar Scanner
-                    Account account = new Account("ACC010", "Johanny Valencia", "johanny.valencia@example.com", "3000000001", "Savings", "Calle 20 de Turbaco-Bolivar"); 
-                    accountService.save(account); 
+                    createCard(sc);
                     break;
                 case "2":
-                    System.out.print("[" + entityName + "] Leer por id - ingrese id: ");
-                    String id = sc.nextLine().trim();
-                    System.out.println("Buscar " + entityName + " con id=" + id + " - placeholder");
-                    accountService.findById(id).ifPresentOrElse(
-                        acc -> System.out.println("Encontrado: " + acc),
-                        () -> System.out.println(entityName + " con id=" + id + " no encontrado.")
-                    );
+                    readCard(sc);
                     break;
                 case "3":
-                    System.out.println("[" + entityName + "] Listar todos - placeholder");
-                    accountService.findAll().stream().forEach(System.out::println);
+                    listCards();
                     break;
                 case "4":
-                    System.out.print("[" + entityName + "] Actualizar - ingrese id: ");
-                    String idUp = sc.nextLine().trim();
-                    System.out.println("Actualizar " + entityName + " id=" + idUp + " - placeholder");
-                    //Deben tomar los datos por consola, usar Scanner
-                    Account updateAccount = new Account("ACC010", "Johanny Valencia", "johanny.valencia@example.com", "3000000001", "Savings", "Calle 20 de Turbaco-Bolivar"); 
-                    accountService.save(updateAccount);
+                    updateCard(sc);
                     break;
                 case "5":
-                    System.out.print("[" + entityName + "] Eliminar - ingrese id: ");
-                    String idDel = sc.nextLine().trim();
-                    System.out.println("Eliminar " + entityName + " id=" + idDel + " - placeholder");
-                    accountService.deleteById(idDel);
+                    deleteCard(sc);
                     break;
                 case "0":
                     back = true;
@@ -117,5 +75,73 @@ public class App {
         System.out.println("5. Delete");
         System.out.println("0. Back");
         System.out.print("Seleccione una opción: ");
+    }
+
+    private static void createCard(Scanner sc) {
+        System.out.println("\n== Crear nueva tarjeta ==");
+        System.out.print("Número de tarjeta: ");
+        String number = sc.nextLine().trim();
+        System.out.print("Tipo (Debit o Credit): ");
+        String type = sc.nextLine().trim();
+        System.out.print("Límite total: ");
+        BigDecimal totalLimit = new BigDecimal(sc.nextLine().trim());
+        System.out.print("Monto usado: ");
+        BigDecimal amountUsed = new BigDecimal(sc.nextLine().trim());
+        BigDecimal available = totalLimit.subtract(amountUsed);
+
+        Cards card = new Cards(number, type, totalLimit, amountUsed, available);
+        cardService.save(card);
+        System.out.println("Tarjeta creada exitosamente.");
+    }
+
+    private static void readCard(Scanner sc) {
+        System.out.print("Ingrese el número de tarjeta a buscar: ");
+        String id = sc.nextLine().trim();
+        cardService.findById(id).ifPresentOrElse(
+                c -> System.out.println("Encontrada: " + c),
+                () -> System.out.println("Tarjeta no encontrada."));
+    }
+
+    private static void listCards() {
+        System.out.println("\n== Listado de tarjetas ==");
+        cardService.findAll().forEach(System.out::println);
+    }
+
+    private static void updateCard(Scanner sc) {
+        System.out.print("Ingrese el número de tarjeta a actualizar: ");
+        String id = sc.nextLine().trim();
+
+        cardService.findById(id).ifPresentOrElse(existing -> {
+            System.out.println("Tarjeta actual: " + existing);
+
+            System.out.print("Nuevo tipo (deje vacío para no cambiar): ");
+            String type = sc.nextLine().trim();
+            if (!type.isEmpty()) existing.setType(type);
+
+            System.out.print("Nuevo límite total (deje vacío para no cambiar): ");
+            String totalStr = sc.nextLine().trim();
+            if (!totalStr.isEmpty()) existing.setTotalLimit(new BigDecimal(totalStr));
+
+            System.out.print("Nuevo monto usado (deje vacío para no cambiar): ");
+            String usedStr = sc.nextLine().trim();
+            if (!usedStr.isEmpty()) existing.setAmountUsed(new BigDecimal(usedStr));
+
+            // Recalcula disponible
+            existing.setAvailable(existing.getTotalLimit().subtract(existing.getAmountUsed()));
+
+            cardService.save(existing);
+            System.out.println("Tarjeta actualizada correctamente.");
+        }, () -> System.out.println("No existe una tarjeta con ese número."));
+    }
+
+    private static void deleteCard(Scanner sc) {
+        System.out.print("Ingrese el número de tarjeta a eliminar: ");
+        String idDel = sc.nextLine().trim();
+        boolean deleted = cardService.deleteById(idDel);
+        if (deleted) {
+            System.out.println("Tarjeta eliminada con éxito.");
+        } else {
+            System.out.println("No se encontró ninguna tarjeta con ese número.");
+        }
     }
 }
